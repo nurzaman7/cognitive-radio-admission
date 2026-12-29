@@ -4,11 +4,11 @@
 
 Md. Zaved Iqubal Ahmed, Nurzaman Ahmed and Nityananda Sarma
 
-This archive contains synthetic data and executable analyses for the manuscript. The same files are kept in the repository https://github.com/nurzaman7/cognitive-radio-admission. All measurements come from the supplied C++ implementation. There are no field observations and no results from earlier solvers. Input frames include the complete graph, slot masks and requests. Changes in a schedule can be replayed from an empty frame using the event log.
+This archive contains synthetic data and executable analyses for the manuscript. The same files are kept in the repository https://github.com/nurzaman7/cognitive-radio-admission. All measurements come from the supplied C++ implementation. There are no field observations. The only results from earlier programs are the recorded schedules of the four fixed cases in Appendix A, which are kept apart from the study. Input frames include the complete graph, slot masks and requests. Changes in a schedule can be replayed from an empty frame using the event log.
 
 ## Figure numbering
 
-The manuscript uses Figures 1 and 2 for the network diagram and the six-node example, supplied as TikZ in the LaTeX archive. The two plot IDs below follow the filenames in this archive.
+The manuscript uses Figures 1, 2 and A.1 for the network diagram, the six-node example and the networks of the fixed cases, supplied as TikZ in the LaTeX archive. The two plot IDs below follow the filenames in this archive.
 
 | Paper | Command | Output |
 |---|---|---|
@@ -44,7 +44,7 @@ With the packages in requirements.txt available, run
 python3 reproduce.py
 ```
 
-This creates a new directory named reproduction. To choose a different unused directory, pass its path as the first argument. The script regenerates the inputs, compiles and runs the scheduler, repeats both sets of checks, compares all event fields except time, regenerates the statistics and figures, and runs the six-node example. It keeps the archived outputs intact. The second checker dominates the running time and uses eight worker processes by default. The whole script took about 16 minutes on the reference machine. Generator reproducibility can depend on the Python version. For a platform-independent comparison using the stored inputs, copy this directory and skip generation in that copy.
+This creates a new directory named reproduction. To choose a different unused directory, pass its path as the first argument. The script regenerates the inputs, compiles and runs the scheduler, repeats both sets of checks, compares all event fields except time, regenerates the statistics and figures, and runs the six-node example and the four fixed cases. It keeps the archived outputs intact. The second checker dominates the running time and uses eight worker processes by default. The whole script took about 16 minutes on the reference machine. Generator reproducibility can depend on the Python version. For a platform-independent comparison using the stored inputs, copy this directory and skip generation in that copy.
 
 To review the archived results without compiling C++, use the following commands in a working copy. The scripts overwrite only their respective summaries, optima or plots.
 
@@ -68,6 +68,9 @@ The two checkers require only standard Python. The analysis requires NumPy. Plot
 - analyze.py writes per_frame.csv and summary.csv. Its printed output is recorded as analysis.txt. It resamples whole replicate indices with replacement 10,000 times per setting with NumPy default_rng seed 20261229. Reusing the same draw indices across policy comparisons preserves pairing.
 - figures.py reads summary.csv and events.csv to produce the two vector figures. The first plot shows per-frame contrasts. The second shows elapsed time distributions. The figures exclude the tiny validation setting.
 - example_frame.txt is the six-node example of the manuscript in the input format, with nodes a, v, b, r, w and d as IDs 0 to 5. Copy it to instances.txt in an empty directory and run the scheduler there. example_events.csv holds the expected rows without the three time columns. New first and Two orders reject the second request, and Joint repair admits it with phase 3.
+- recorded_schedules.csv holds the 236 hops recorded in the earlier study for the four fixed cases of Appendix A, one hop per row. Nodes, slots, channels and flows are numbered from one, as in the paper. ILP is the integer linear program, JRCA the distributed heuristic and STG the adapted space-time graph search.
+- fixed_cases.py checks those records under the model of the paper and runs the eight policies on the same graphs and requests with every channel idle, in the recorded order and in other orders. Compile the scheduler first, then run `python3 fixed_cases.py`. The expected output is in fixed_cases.txt.
+- fixed_optimum.py computes the largest number of requests that each fixed case can admit. It is the only script that needs OR-Tools, so reproduce.py leaves it out. The expected output is in fixed_optimum.txt.
 
 ## Reading events.csv
 

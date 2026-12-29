@@ -1,0 +1,4 @@
+I OPTIMAL admitted 4 upper bound 4 of 4
+II OPTIMAL admitted 3 upper bound 3 of 4
+III OPTIMAL admitted 10 upper bound 10 of 10
+IV OPTIMAL admitted 9 upper bound 9 of 10

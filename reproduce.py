@@ -6,7 +6,7 @@ from itertools import zip_longest
 root=Path(__file__).resolve().parent
 out=Path(sys.argv[1] if len(sys.argv)>1 else 'reproduction').resolve()
 out.mkdir(parents=True,exist_ok=False)
-for name in ['generate.py','scheduler.cpp','validate.py','crosscheck.py','analyze.py','figures.py']:
+for name in ['generate.py','scheduler.cpp','validate.py','crosscheck.py','analyze.py','figures.py','fixed_cases.py','recorded_schedules.csv']:
     shutil.copy2(root/name,out/name)
 def run(*args,log=None):
     print('Running',*args,flush=True)
@@ -43,4 +43,7 @@ subprocess.run([str(out/'scheduler')],cwd=ex,check=True)
 if list(rows(ex/'events.csv'))!=list(rows(root/'example_events.csv')):raise ValueError('Example differs')
 last={r['policy']:r for r in rows(ex/'events.csv') if r['i']=='1'}
 assert last['serial']['fresh']=='' and last['dual']['fresh']=='' and last['exact']['phase']=='3'
-print('PASS: same inputs, decisions, optima, non-timing summaries, both sets of check totals and the example.')
+# Four fixed cases of Appendix A.
+run(sys.executable,'fixed_cases.py',log='fixed_cases.txt')
+same('fixed_cases.txt')
+print('PASS: same inputs, decisions, optima, non-timing summaries, both sets of check totals, the example and the fixed cases.')
