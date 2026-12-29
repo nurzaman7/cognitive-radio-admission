@@ -1,0 +1,9 @@
+frames 940
+tiny_offline_instances 160
+events 191520
+committed_admissions 95916
+exhaustive_decisions 1920
+exhaustive_candidate_checks 1554
+exhaustive_blocked_decisions 770
+repair_certificates 11608
+All checks passed.

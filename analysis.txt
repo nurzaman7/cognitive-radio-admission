@@ -1,0 +1,35 @@
+MAIN totals Counter({'filter_ns': 934834803, 'naive_ns': 920079998, 'candidates': 179765, 'survivors': 21658, 'blocked': 13909, 'exact': 13662, 'dual': 13544, 'serial': 13482, 'switch': 12878, 'iam': 12831, 'free': 12732, 'frozen': 12491, 'changed': 12164, 'phase0': 10010, 'pairTests': 8876, 'delta': 4483, 'phase1': 3371, 'repairs': 2636, 'rerouted': 1743, 'later': 1598, 'phase3': 296, 'product': 256, 'phase2': 232})
+Screen kept 12.048%, time ratio 1.016
+Time per request in microseconds (median, mean, p95, p99)
+free 5.542 7.68 18.584 30.209
+iam 4.5 6.349 16.291 27.25
+switch 14.666 18.752 45.292 67.125
+frozen 2.604 4.754 15.667 26.042
+serial 11.041 25.585 96.127 166.086
+dual 10.875 37.148 153.0 278.796
+exact 11.167 50.75 222.625 420.63
+tiny offline 689 4.30625
+free 593 3.70625 76 2
+iam 596 3.725 79 2
+switch 591 3.69375 72 2
+frozen 585 3.65625 75 2
+serial 643 4.01875 116 2
+dual 644 4.025 117 2
+exact 644 4.025 117 2
+base 16.483 16.600 16.583 16.183 17.617 17.700 17.850 exact minus frozen/dual, mean, lower, upper, wins, losses (1.667, 1.333, 2.0, 50.0, 3.0) (0.15, 0.033, 0.283, 11.0, 3.0)
+{'free': np.float64(16.483333333333334), 'iam': np.float64(16.6), 'switch': np.float64(16.583333333333332), 'frozen': np.float64(16.183333333333334), 'serial': np.float64(17.616666666666667), 'dual': np.float64(17.7), 'exact': np.float64(17.85), 'free_diff': np.float64(1.3666666666666667), 'free_lo': np.float64(0.9666666666666667), 'free_hi': np.float64(1.7666666666666666), 'free_wins': np.int64(43), 'free_losses': np.int64(6), 'iam_diff': np.float64(1.25), 'iam_lo': np.float64(0.8666666666666667), 'iam_hi': np.float64(1.6333333333333333), 'iam_wins': np.int64(43), 'iam_losses': np.int64(8), 'switch_diff': np.float64(1.2666666666666666), 'switch_lo': np.float64(0.9), 'switch_hi': np.float64(1.6333333333333333), 'switch_wins': np.int64(40), 'switch_losses': np.int64(8), 'frozen_diff': np.float64(1.6666666666666667), 'frozen_lo': np.float64(1.3333333333333333), 'frozen_hi': np.float64(2.0), 'frozen_wins': np.int64(50), 'frozen_losses': np.int64(3), 'serial_diff': np.float64(0.23333333333333334), 'serial_lo': np.float64(0.03333333333333333), 'serial_hi': np.float64(0.43333333333333335), 'serial_wins': np.int64(16), 'serial_losses': np.int64(4), 'dual_diff': np.float64(0.15), 'dual_lo': np.float64(0.03333333333333333), 'dual_hi': np.float64(0.2833333333333333), 'dual_wins': np.int64(11), 'dual_losses': np.int64(3), 'phase1': np.int64(278), 'phase2': np.int64(13), 'phase3': np.int64(22), 'blocked': np.int64(949), 'repairs': np.int64(211), 'product': np.int64(22), 'later': np.int64(122), 'rerouted': np.int64(139), 'delta': np.int64(318), 'changed': np.int64(992), 'survivors': np.int64(1667), 'candidates': np.int64(12013), 'filter_ns': np.int64(62155746), 'naive_ns': np.int64(60066718), 'M': 32}
+base repairs per blocked, CI (np.float64(0.32982086406743943), np.float64(0.28585699648711943), np.float64(0.37692449841605064))
+joint only (np.float64(0.023182297154899896), np.float64(0.013584117032392894), np.float64(0.033935152976564374))
+exact mean CI [17.11666667 18.6       ]
+small 11.733 11.800 12.267 11.767 12.633 12.667 12.750 exact minus frozen/dual, mean, lower, upper, wins, losses (0.983, 0.816, 1.167, 46.0, 0.0) (0.083, 0.0, 0.167, 6.0, 1.0)
+large 24.150 24.467 24.183 23.633 25.267 25.383 25.750 exact minus frozen/dual, mean, lower, upper, wins, losses (2.117, 1.65, 2.583, 51.0, 5.0) (0.367, 0.2, 0.55, 20.0, 3.0)
+dense 19.767 20.300 20.050 18.883 20.933 20.917 21.083 exact minus frozen/dual, mean, lower, upper, wins, losses (2.2, 1.833, 2.567, 53.0, 0.0) (0.167, 0.033, 0.3, 10.0, 2.0)
+light 11.300 11.300 11.517 11.550 12.600 12.583 12.633 exact minus frozen/dual, mean, lower, upper, wins, losses (1.083, 0.833, 1.35, 48.0, 2.0) (0.05, -0.05, 0.15, 5.0, 1.0)
+heavy 21.217 21.167 20.933 20.350 21.800 21.833 22.083 exact minus frozen/dual, mean, lower, upper, wins, losses (1.733, 1.3, 2.183, 45.0, 4.0) (0.25, 0.1, 0.4, 16.0, 3.0)
+clear 20.750 20.817 21.033 20.133 21.750 21.850 21.933 exact minus frozen/dual, mean, lower, upper, wins, losses (1.8, 1.417, 2.183, 48.0, 3.0) (0.083, 0.017, 0.167, 5.0, 0.0)
+busy 11.033 11.183 11.067 11.000 11.883 11.983 12.100 exact minus frozen/dual, mean, lower, upper, wins, losses (1.1, 0.85, 1.35, 45.0, 3.0) (0.117, -0.05, 0.267, 11.0, 3.0)
+iid 16.967 17.050 17.167 16.700 18.117 18.233 18.417 exact minus frozen/dual, mean, lower, upper, wins, losses (1.717, 1.383, 2.05, 50.0, 4.0) (0.183, 0.1, 0.283, 11.0, 0.0)
+sticky 15.967 15.733 15.867 15.600 16.583 16.683 16.833 exact minus frozen/dual, mean, lower, upper, wins, losses (1.233, 0.917, 1.567, 39.0, 3.0) (0.15, 0.033, 0.267, 11.0, 2.0)
+short 13.400 13.633 13.550 13.150 14.083 14.150 14.333 exact minus frozen/dual, mean, lower, upper, wins, losses (1.183, 0.9, 1.467, 41.0, 1.0) (0.183, 0.067, 0.317, 10.0, 1.0)
+long 21.417 21.600 22.233 21.500 23.183 23.383 23.550 exact minus frozen/dual, mean, lower, upper, wins, losses (2.05, 1.667, 2.417, 50.0, 1.0) (0.167, 0.067, 0.283, 9.0, 0.0)
+single 8.017 8.200 8.183 7.733 8.250 8.367 8.383 exact minus frozen/dual, mean, lower, upper, wins, losses (0.65, 0.417, 0.883, 34.0, 5.0) (0.017, -0.083, 0.117, 4.0, 2.0)
