@@ -29,7 +29,7 @@ class AdmissionPlotTests(unittest.TestCase):
         for key, bars in zip(("frozen", "dual"), ax.containers):
             points, _, ranges = bars.lines
             segments = ranges[0].get_segments()
-            self.assertEqual(len(segments), 13)
+            self.assertEqual(len(segments), len(figures.CASES))
             for i, case in enumerate(figures.CASES):
                 row = data[case]
                 ends = segments[i][:, 0]

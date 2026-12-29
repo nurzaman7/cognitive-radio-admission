@@ -90,7 +90,7 @@ def main():
                 opt=offline(P,adj)
                 print(rep,opt,sep=',',file=output)
                 totals['tiny_offline_instances']+=1
-            for policy in ('free','iam','switch','frozen','serial','dual','exact'):
+            for policy in ('free','iam','switch','early','frozen','serial','dual','exact'):
                 S={}
                 for i in range(M):
                     row=next(reader)
@@ -100,10 +100,11 @@ def main():
                     blocked=bool(int(row['blocked']))
                     j=int(row['moved'])
                     p,r=decode(row['fresh']),decode(row['old'])
-                    if tag=='tiny' and policy in ('frozen','serial','dual','exact'):
+                    if tag=='tiny' and policy in ('early','frozen','serial','dual','exact'):
                         direct,target,fix=brute_decision(i,P,S,adj)
                         assert direct!=blocked
-                        if blocked:
+                        totals['exhaustive_direct_checks']+=1
+                        if blocked and policy!='early':
                             assert int(row['targets'])==target
                             totals['exhaustive_candidate_checks']+=1
                         if policy in ('exact','frozen'):
@@ -127,7 +128,7 @@ def main():
                     totals['committed_admissions']+=1
                 if tag=='tiny':assert len(S)<=opt
         assert next(reader,None) is None
-    assert totals['frames']==940 and totals['events']==191520
+    assert totals['frames']==2960 and totals['events']==762880
     for k,v in totals.items():print(k,v)
     print('All checks passed.')
 

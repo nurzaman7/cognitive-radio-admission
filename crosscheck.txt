@@ -1,0 +1,15 @@
+frames 2960
+decisions 762880
+committed_admissions 385398
+committed_changes 24305
+trial_repairs 12461
+direct_insertion_checks 476800
+candidate_set_checks 206247
+candidate_set_checks_main 204746
+one_change_decisions 100923
+one_change_decisions_main 100183
+one_change_rejections 79879
+missed_by_serial 1361
+missed_by_dual 772
+disagreements 0
+All checks passed.

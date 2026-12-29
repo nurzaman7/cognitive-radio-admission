@@ -87,6 +87,36 @@ struct Frame {
         }
         return {};
     }
+    // Fewest hops, then earliest arrival. Each relay is reached as early as
+    // its hop count allows; ties keep the first action in slot order.
+    Path minhop(Demand q,Mask ignore=0)const{
+        constexpr int INF=1000000;
+        int best[17*64];
+        fill(best,best+(T+1)*n,INF);
+        best[q.s]=0;
+        for(int t=0;t<T;t++){
+            copy_n(best+t*n,n,best+(t+1)*n);
+            for(int h:slot[t]){
+                auto &e=a[h]; if(e.blockers&~ignore)continue;
+                if(best[t*n+e.u]+1<best[(t+1)*n+e.v])best[(t+1)*n+e.v]=best[t*n+e.u]+1;
+            }
+        }
+        int hops=best[T*n+q.d]; if(hops>=INF)return {};
+        int t=1; while(best[t*n+q.d]!=hops)t++;
+        Path p; int v=q.d;
+        // Layer t holds the hop counts after slot t-1.
+        while(v!=q.s){
+            if(best[(t-1)*n+v]==hops){t--;continue;}
+            int pick=-1;
+            for(int x:slot[t-1]){
+                auto &e=a[x];
+                if(e.v==v && !(e.blockers&~ignore) && best[(t-1)*n+e.u]==hops-1){pick=x;break;}
+            }
+            assert(pick>=0);
+            p.push_back(pick);v=a[pick].u;hops--;t--;
+        }
+        reverse(p.begin(),p.end());return p;
+    }
     // Reverse reachability for a latest-departing incumbent path.
     Path late(Demand q,Mask ignore)const{
         Mask seen=bit(q.d);
@@ -123,7 +153,7 @@ struct Frame {
                 }
             }
         }
-        int j=q.s*(K+1); Path p;
+        int j=q.s*(K+1)+K; Path p; // index K means no previous channel
         if(val[j]>=INF)return {};
         for(int t=0;t<T;t++){
             int h=choice[t*L+j]; if(h<0)continue;
@@ -232,7 +262,7 @@ struct Frame {
         ans.fresh=p;ans.old=r;ans.moved=victim;
         return true;
     }
-    // First try the newcomer alone after releasing one flow. If every
+    // First try the newcomer alone after releasing one reservation. If every
     // serial placement fails, try the product search over those same IDs.
     Proposal repair(int i,int level,bool use_filter){
         Proposal ans;
@@ -242,11 +272,13 @@ struct Frame {
         Mask viable=0;
         while(candidates){
             int j=__builtin_ctzll(candidates);candidates&=candidates-1;
-            Path p=earliest(req[i],bit(j));
-            if(p.empty()){assert(!use_filter);continue;}
+            // Without the filter, a plain reachability search decides whether
+            // releasing j opens any route before the route rule is applied.
+            if(!use_filter && earliest(req[i],bit(j)).empty())continue;
+            Path p=minhop(req[i],bit(j)); assert(!p.empty());
             viable|=bit(j);
             mark(p,bit(i),true);
-            Path r=earliest(req[j],bit(j));
+            Path r=minhop(req[j],bit(j));
             mark(p,bit(i),false);
             if(!r.empty()){
                 ans.fresh=p; ans.old=r;ans.moved=j;ans.phase=1;
@@ -259,7 +291,7 @@ struct Frame {
                 Path r=late(req[j],bit(j)); assert(!r.empty());
                 // A separate temporary ID is used for this candidate.
                 mark(r,bit(i),true);
-                Path p=earliest(req[i],bit(j));
+                Path p=minhop(req[i],bit(j));
                 mark(r,bit(i),false);
                 if(!p.empty()){
                     ans.fresh=p;ans.old=r;ans.moved=j;ans.phase=2;return ans;
@@ -283,7 +315,8 @@ struct Frame {
             Proposal p;
             if(policy=="iam" || policy=="free") p.fresh=greedy(req[i],policy=="iam");
             else if(policy=="switch")p.fresh=switches(req[i]);
-            else p.fresh=earliest(req[i]);
+            else if(policy=="early")p.fresh=earliest(req[i]);
+            else p.fresh=minhop(req[i]);
             bool blocked=p.fresh.empty();
             if(blocked && (policy=="exact" || policy=="serial" || policy=="dual"))p=repair(i,policy=="exact"?3:policy=="dual"?2:1,true);
             int prior=countbits(admitted);
@@ -312,7 +345,7 @@ int main(){
     os<<"case,rep,policy,i,prior,blocked,moved,targets,phase,joint,states,ns,filter_ns,naive_ns,fresh,old\n";
     Frame f;int frames=0;
     while(f.read(in)){
-        for(auto name:{"free","iam","switch","frozen","serial","dual","exact"})f.run(name,os);
+        for(auto name:{"free","iam","switch","early","frozen","serial","dual","exact"})f.run(name,os);
         frames++;
     }
     cerr<<frames<<" frames\n";return frames && os.good()?0:1;

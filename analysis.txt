@@ -1,35 +1,137 @@
-MAIN totals Counter({'filter_ns': 934834803, 'naive_ns': 920079998, 'candidates': 179765, 'survivors': 21658, 'blocked': 13909, 'exact': 13662, 'dual': 13544, 'serial': 13482, 'switch': 12878, 'iam': 12831, 'free': 12732, 'frozen': 12491, 'changed': 12164, 'phase0': 10010, 'pairTests': 8876, 'delta': 4483, 'phase1': 3371, 'repairs': 2636, 'rerouted': 1743, 'later': 1598, 'phase3': 296, 'product': 256, 'phase2': 232})
-Screen kept 12.048%, time ratio 1.016
+MAIN settings 14 frames 2800 requests per policy 94400
+MAIN totals {'blocked': 47476, 'candidates': 630682, 'changed': 35937, 'delta': 15983, 'dual': 50005, 'dual_busy_hops': 2713, 'dual_delivered': 1558, 'dual_finish': 268255, 'dual_hops': 121656, 'earlier': 290, 'early': 45097, 'early_busy_hops': 2459, 'early_delivered': 1450, 'early_finish': 229758, 'early_hops': 117302, 'exact': 50220, 'exact_busy_hops': 2765, 'exact_delivered': 1562, 'exact_finish': 270722, 'exact_hops': 122833, 'feasible_alone': 87992, 'filter_ns': 3216556176, 'free': 45933, 'free_busy_hops': 2037, 'free_delivered': 1644, 'free_finish': 222192, 'free_hops': 99396, 'frozen': 46924, 'frozen_busy_hops': 2303, 'frozen_delivered': 1573, 'frozen_finish': 235208, 'frozen_hops': 108412, 'iam': 46245, 'iam_busy_hops': 2032, 'iam_delivered': 1637, 'iam_finish': 223321, 'iam_hops': 99774, 'later': 5536, 'max_delay': 11, 'max_moves': 4, 'moved_again': 888, 'moved_packets': 7530, 'naive_ns': 3382184315, 'pairTests': 32499, 'phase0': 35077, 'phase1': 10887, 'phase2': 630, 'phase3': 882, 'product': 742, 'repairs': 8527, 'requests': 94400, 'rerouted': 4194, 'serial': 49852, 'serial_busy_hops': 2691, 'serial_delivered': 1565, 'serial_finish': 266458, 'serial_hops': 120855, 'survivors': 76591, 'switch': 46261, 'switch_busy_hops': 2386, 'switch_delivered': 1623, 'switch_finish': 230496, 'switch_hops': 107291}
+Feasible on an empty frame 93.21% of main requests
+Hops per admitted packet {'free': 2.164, 'iam': 2.158, 'switch': 2.319, 'early': 2.601, 'frozen': 2.31, 'serial': 2.424, 'dual': 2.433, 'exact': 2.446}
+Fixed history: repairable 12399 of 47476 Frozen rejections; joint search needed for 7.1% of them
+Screen kept 12.144%, time ratio 0.951
+Joint repair changes: 8527, later 5536, earlier 290, mean shift 1.874 slots, largest delay 11, edits per change 4.214, rerouted 4194, by joint search 742
+Moved packets 7530, moved more than once 888 (11.8%), most moves of one packet 4
+Finish-time shift of displaced packets (slots: count) {-10: 1, -7: 5, -6: 8, -5: 11, -4: 16, -3: 34, -2: 66, -1: 149, 0: 2701, 1: 1428, 2: 1190, 3: 965, 4: 819, 5: 578, 6: 346, 7: 121, 8: 39, 9: 31, 10: 14, 11: 5}
 Time per request in microseconds (median, mean, p95, p99)
-free 5.542 7.68 18.584 30.209
-iam 4.5 6.349 16.291 27.25
-switch 14.666 18.752 45.292 67.125
-frozen 2.604 4.754 15.667 26.042
-serial 11.041 25.585 96.127 166.086
-dual 10.875 37.148 153.0 278.796
-exact 11.167 50.75 222.625 420.63
-tiny offline 689 4.30625
-free 593 3.70625 76 2
-iam 596 3.725 79 2
-switch 591 3.69375 72 2
-frozen 585 3.65625 75 2
-serial 643 4.01875 116 2
-dual 644 4.025 117 2
-exact 644 4.025 117 2
-base 16.483 16.600 16.583 16.183 17.617 17.700 17.850 exact minus frozen/dual, mean, lower, upper, wins, losses (1.667, 1.333, 2.0, 50.0, 3.0) (0.15, 0.033, 0.283, 11.0, 3.0)
-{'free': np.float64(16.483333333333334), 'iam': np.float64(16.6), 'switch': np.float64(16.583333333333332), 'frozen': np.float64(16.183333333333334), 'serial': np.float64(17.616666666666667), 'dual': np.float64(17.7), 'exact': np.float64(17.85), 'free_diff': np.float64(1.3666666666666667), 'free_lo': np.float64(0.9666666666666667), 'free_hi': np.float64(1.7666666666666666), 'free_wins': np.int64(43), 'free_losses': np.int64(6), 'iam_diff': np.float64(1.25), 'iam_lo': np.float64(0.8666666666666667), 'iam_hi': np.float64(1.6333333333333333), 'iam_wins': np.int64(43), 'iam_losses': np.int64(8), 'switch_diff': np.float64(1.2666666666666666), 'switch_lo': np.float64(0.9), 'switch_hi': np.float64(1.6333333333333333), 'switch_wins': np.int64(40), 'switch_losses': np.int64(8), 'frozen_diff': np.float64(1.6666666666666667), 'frozen_lo': np.float64(1.3333333333333333), 'frozen_hi': np.float64(2.0), 'frozen_wins': np.int64(50), 'frozen_losses': np.int64(3), 'serial_diff': np.float64(0.23333333333333334), 'serial_lo': np.float64(0.03333333333333333), 'serial_hi': np.float64(0.43333333333333335), 'serial_wins': np.int64(16), 'serial_losses': np.int64(4), 'dual_diff': np.float64(0.15), 'dual_lo': np.float64(0.03333333333333333), 'dual_hi': np.float64(0.2833333333333333), 'dual_wins': np.int64(11), 'dual_losses': np.int64(3), 'phase1': np.int64(278), 'phase2': np.int64(13), 'phase3': np.int64(22), 'blocked': np.int64(949), 'repairs': np.int64(211), 'product': np.int64(22), 'later': np.int64(122), 'rerouted': np.int64(139), 'delta': np.int64(318), 'changed': np.int64(992), 'survivors': np.int64(1667), 'candidates': np.int64(12013), 'filter_ns': np.int64(62155746), 'naive_ns': np.int64(60066718), 'M': 32}
-base repairs per blocked, CI (np.float64(0.32982086406743943), np.float64(0.28585699648711943), np.float64(0.37692449841605064))
-joint only (np.float64(0.023182297154899896), np.float64(0.013584117032392894), np.float64(0.033935152976564374))
-exact mean CI [17.11666667 18.6       ]
-small 11.733 11.800 12.267 11.767 12.633 12.667 12.750 exact minus frozen/dual, mean, lower, upper, wins, losses (0.983, 0.816, 1.167, 46.0, 0.0) (0.083, 0.0, 0.167, 6.0, 1.0)
-large 24.150 24.467 24.183 23.633 25.267 25.383 25.750 exact minus frozen/dual, mean, lower, upper, wins, losses (2.117, 1.65, 2.583, 51.0, 5.0) (0.367, 0.2, 0.55, 20.0, 3.0)
-dense 19.767 20.300 20.050 18.883 20.933 20.917 21.083 exact minus frozen/dual, mean, lower, upper, wins, losses (2.2, 1.833, 2.567, 53.0, 0.0) (0.167, 0.033, 0.3, 10.0, 2.0)
-light 11.300 11.300 11.517 11.550 12.600 12.583 12.633 exact minus frozen/dual, mean, lower, upper, wins, losses (1.083, 0.833, 1.35, 48.0, 2.0) (0.05, -0.05, 0.15, 5.0, 1.0)
-heavy 21.217 21.167 20.933 20.350 21.800 21.833 22.083 exact minus frozen/dual, mean, lower, upper, wins, losses (1.733, 1.3, 2.183, 45.0, 4.0) (0.25, 0.1, 0.4, 16.0, 3.0)
-clear 20.750 20.817 21.033 20.133 21.750 21.850 21.933 exact minus frozen/dual, mean, lower, upper, wins, losses (1.8, 1.417, 2.183, 48.0, 3.0) (0.083, 0.017, 0.167, 5.0, 0.0)
-busy 11.033 11.183 11.067 11.000 11.883 11.983 12.100 exact minus frozen/dual, mean, lower, upper, wins, losses (1.1, 0.85, 1.35, 45.0, 3.0) (0.117, -0.05, 0.267, 11.0, 3.0)
-iid 16.967 17.050 17.167 16.700 18.117 18.233 18.417 exact minus frozen/dual, mean, lower, upper, wins, losses (1.717, 1.383, 2.05, 50.0, 4.0) (0.183, 0.1, 0.283, 11.0, 0.0)
-sticky 15.967 15.733 15.867 15.600 16.583 16.683 16.833 exact minus frozen/dual, mean, lower, upper, wins, losses (1.233, 0.917, 1.567, 39.0, 3.0) (0.15, 0.033, 0.267, 11.0, 2.0)
-short 13.400 13.633 13.550 13.150 14.083 14.150 14.333 exact minus frozen/dual, mean, lower, upper, wins, losses (1.183, 0.9, 1.467, 41.0, 1.0) (0.183, 0.067, 0.317, 10.0, 1.0)
-long 21.417 21.600 22.233 21.500 23.183 23.383 23.550 exact minus frozen/dual, mean, lower, upper, wins, losses (2.05, 1.667, 2.417, 50.0, 1.0) (0.167, 0.067, 0.283, 9.0, 0.0)
-single 8.017 8.200 8.183 7.733 8.250 8.367 8.383 exact minus frozen/dual, mean, lower, upper, wins, losses (0.65, 0.417, 0.883, 34.0, 5.0) (0.017, -0.083, 0.117, 4.0, 2.0)
+free 4.291 5.868 14.208 23.708
+iam 3.417 4.898 12.291 21.292
+switch 11.208 15.02 33.627 52.084
+early 1.875 3.566 11.709 19.958
+frozen 6.5 8.461 20.709 33.459
+serial 14.291 29.914 105.669 183.459
+dual 14.292 40.306 162.458 298.333
+exact 14.625 51.916 219.208 424.584
+
+tiny offline 674 4.2125
+free 592 3.7 86 2
+iam 592 3.7 86 2
+switch 595 3.71875 90 2
+early 585 3.65625 82 2
+frozen 602 3.7625 94 2
+serial 630 3.9375 118 2
+dual 631 3.94375 119 2
+exact 634 3.9625 121 2
+
+base 16.635 16.645 16.660 16.340 16.910 18.150 18.200 18.305
+  joint repair minus frozen     +1.395 [+1.225, +1.565] wins 154 losses 11
+  joint repair minus two orders +0.105 [+0.040, +0.175] wins 25 losses 8
+  frozen minus earliest arrival +0.570 [+0.400, +0.745] wins 95 losses 34
+  feasible alone 97.8%, hops per packet frozen 2.335 early 2.624
+  joint repair minus free    +1.670 [+1.480, +1.865] wins 159 losses 8
+  joint repair minus iam     +1.660 [+1.465, +1.855] wins 158 losses 6
+  joint repair minus switch  +1.645 [+1.440, +1.855] wins 151 losses 12
+  joint repair minus early   +1.965 [+1.750, +2.180] wins 166 losses 7
+  joint repair minus frozen  +1.395 [+1.225, +1.565] wins 154 losses 11
+  joint repair minus serial  +0.155 [+0.075, +0.235] wins 37 losses 11
+  joint repair minus dual    +0.105 [+0.040, +0.175] wins 25 losses 8
+  two orders minus new first    +0.050 [-0.005, +0.105] wins 16 losses 5
+  degree penalty minus free     +0.010 [-0.115, +0.135] wins 44 losses 45
+  totals {'free': 3327, 'iam': 3329, 'switch': 3332, 'early': 3268, 'frozen': 3382, 'serial': 3630, 'dual': 3640, 'exact': 3661} of 6400
+  fixed history {'blocked': 3018, 'phase1': 845, 'phase2': 48, 'phase3': 58}
+  repairs per blocked, CI (np.float64(0.31510934393638174), np.float64(0.28964596014877075), np.float64(0.3408107423415054))
+  joint only per blocked, CI (np.float64(0.019218025182239893), np.float64(0.014243126863199736), np.float64(0.024637312850272687))
+  committed {'repairs': 654, 'product': 49, 'later': 408, 'rerouted': 304, 'delta': 1100, 'changed': 2700}
+
+small 11.555 11.525 11.760 11.575 11.895 12.570 12.615 12.670
+  joint repair minus frozen     +0.775 [+0.660, +0.895] wins 122 losses 6
+  joint repair minus two orders +0.055 [+0.020, +0.095] wins 13 losses 2
+  frozen minus earliest arrival +0.320 [+0.200, +0.440] wins 62 losses 21
+  feasible alone 99.2%, hops per packet frozen 1.801 early 2.079
+
+large 24.690 24.885 24.815 24.250 25.050 26.655 26.765 26.895
+  joint repair minus frozen     +1.845 [+1.620, +2.065] wins 161 losses 17
+  joint repair minus two orders +0.130 [+0.035, +0.225] wins 42 losses 18
+  frozen minus earliest arrival +0.800 [+0.610, +1.000] wins 110 losses 30
+  feasible alone 94.6%, hops per packet frozen 2.816 early 3.091
+
+dense 19.675 20.030 20.155 18.860 20.465 22.145 22.155 22.260
+  joint repair minus frozen     +1.795 [+1.605, +1.985] wins 169 losses 7
+  joint repair minus two orders +0.105 [+0.035, +0.180] wins 30 losses 11
+  frozen minus earliest arrival +1.605 [+1.370, +1.845] wins 150 losses 19
+  feasible alone 99.8%, hops per packet frozen 1.846 early 2.199
+
+light 11.270 11.345 11.820 11.720 12.000 12.865 12.915 12.980
+  joint repair minus frozen     +0.980 [+0.855, +1.105] wins 138 losses 3
+  joint repair minus two orders +0.065 [+0.035, +0.100] wins 13 losses 0
+  frozen minus earliest arrival +0.280 [+0.165, +0.405] wins 67 losses 29
+  feasible alone 97.7%, hops per packet frozen 2.505 early 2.818
+
+heavy 21.720 21.835 21.295 20.625 21.635 22.575 22.605 22.745
+  joint repair minus frozen     +1.110 [+0.880, +1.340] wins 129 losses 27
+  joint repair minus two orders +0.140 [+0.045, +0.240] wins 33 losses 11
+  frozen minus earliest arrival +1.010 [+0.785, +1.240] wins 123 losses 27
+  feasible alone 97.8%, hops per packet frozen 2.163 early 2.425
+
+clear 20.945 21.055 21.140 20.630 21.325 22.485 22.560 22.610
+  joint repair minus frozen     +1.285 [+1.125, +1.450] wins 142 losses 7
+  joint repair minus two orders +0.050 [-0.005, +0.115] wins 12 losses 6
+  frozen minus earliest arrival +0.695 [+0.530, +0.860] wins 107 losses 28
+  feasible alone 100.0%, hops per packet frozen 2.480 early 2.767
+
+busy 11.090 11.145 11.140 10.930 11.275 11.955 12.035 12.090
+  joint repair minus frozen     +0.815 [+0.650, +0.985] wins 109 losses 19
+  joint repair minus two orders +0.055 [+0.000, +0.110] wins 18 losses 6
+  frozen minus earliest arrival +0.345 [+0.230, +0.465] wins 66 losses 17
+  feasible alone 75.9%, hops per packet frozen 2.055 early 2.264
+
+iid 17.050 17.055 17.105 16.660 17.485 18.500 18.585 18.665
+  joint repair minus frozen     +1.180 [+0.995, +1.365] wins 136 losses 14
+  joint repair minus two orders +0.080 [+0.015, +0.145] wins 26 losses 11
+  frozen minus earliest arrival +0.825 [+0.645, +1.000] wins 113 losses 27
+  feasible alone 99.2%, hops per packet frozen 2.334 early 2.629
+
+sticky 15.970 16.080 15.980 15.730 16.225 17.385 17.440 17.480
+  joint repair minus frozen     +1.255 [+1.085, +1.430] wins 148 losses 13
+  joint repair minus two orders +0.040 [-0.040, +0.115] wins 25 losses 15
+  frozen minus earliest arrival +0.495 [+0.335, +0.655] wins 91 losses 31
+  feasible alone 92.4%, hops per packet frozen 2.366 early 2.641
+
+static 15.405 15.495 15.525 15.180 15.690 16.725 16.755 16.885
+  joint repair minus frozen     +1.195 [+1.035, +1.365] wins 143 losses 13
+  joint repair minus two orders +0.130 [+0.060, +0.210] wins 27 losses 7
+  frozen minus earliest arrival +0.510 [+0.370, +0.650] wins 88 losses 23
+  feasible alone 86.3%, hops per packet frozen 2.384 early 2.644
+  STALE MAP replay against the reference frames
+   free    planned 15.405 delivered 8.220 (53.4%), hops on a busy channel 30.1%
+   iam     planned 15.495 delivered 8.185 (52.8%), hops on a busy channel 29.9%
+   switch  planned 15.525 delivered 8.115 (52.3%), hops on a busy channel 32.1%
+   early   planned 15.180 delivered 7.250 (47.8%), hops on a busy channel 30.6%
+   frozen  planned 15.690 delivered 7.865 (50.1%), hops on a busy channel 30.8%
+   serial  planned 16.725 delivered 7.825 (46.8%), hops on a busy channel 32.2%
+   dual    planned 16.755 delivered 7.790 (46.5%), hops on a busy channel 32.3%
+   exact   planned 16.885 delivered 7.810 (46.3%), hops on a busy channel 32.5%
+   delivered, joint repair minus frozen     -0.055 [-0.235, +0.120] wins 64 losses 60
+   delivered, joint repair minus two orders +0.020 [-0.045, +0.085] wins 13 losses 10
+
+short 13.610 13.755 13.485 13.285 13.770 14.550 14.635 14.655
+  joint repair minus frozen     +0.885 [+0.730, +1.035] wins 129 losses 14
+  joint repair minus two orders +0.020 [-0.045, +0.085] wins 16 losses 10
+  frozen minus earliest arrival +0.485 [+0.340, +0.640] wins 84 losses 25
+  feasible alone 93.5%, hops per packet frozen 2.151 early 2.355
+
+long 21.820 21.945 22.205 21.715 22.680 24.130 24.180 24.250
+  joint repair minus frozen     +1.570 [+1.405, +1.740] wins 165 losses 5
+  joint repair minus two orders +0.070 [+0.015, +0.125] wins 17 losses 4
+  frozen minus earliest arrival +0.965 [+0.765, +1.170] wins 111 losses 26
+  feasible alone 99.5%, hops per packet frozen 2.546 early 2.989
+
+single 8.230 8.430 8.220 7.985 8.215 8.570 8.580 8.610
+  joint repair minus frozen     +0.395 [+0.260, +0.530] wins 91 losses 28
+  joint repair minus two orders +0.030 [-0.020, +0.080] wins 13 losses 7
+  frozen minus earliest arrival +0.230 [+0.130, +0.340] wins 42 losses 14
+  feasible alone 71.7%, hops per packet frozen 1.940 early 2.078

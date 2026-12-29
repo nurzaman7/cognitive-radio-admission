@@ -16,8 +16,8 @@ CASES = {
     "base": "Reference", "small": "16 nodes", "large": "64 nodes",
     "dense": "Larger radius", "light": "16 requests", "heavy": "56 requests",
     "clear": "Always idle", "busy": "60% busy", "iid": "Independent slots",
-    "sticky": "Persistent activity", "short": "6 slots", "long": "12 slots",
-    "single": "Single channel",
+    "sticky": "Persistent activity", "static": "Fixed over the frame",
+    "short": "6 slots", "long": "12 slots", "single": "Single channel",
 }
 STYLE = {
     "pdf.fonttype": 42, "font.size": 10, "font.family": "DejaVu Sans",
@@ -33,14 +33,14 @@ def plot_admissions(summary):
         rows = list(csv.DictReader(stream))
     by_case = {row["case"]: row for row in rows}
     if len(rows) != len(CASES) or by_case.keys() != CASES.keys():
-        raise ValueError("Expected one summary row for each of the 13 scenarios")
+        raise ValueError(f"Expected one summary row for each of the {len(CASES)} scenarios")
 
-    fig, ax = plt.subplots(figsize=(7.1, 5.75))
+    fig, ax = plt.subplots(figsize=(7.1, 6.1))
     y = np.arange(len(CASES))
-    left, right = -0.25, 2.72
+    left, right = -0.25, 2.2
     for key, name, color, marker, offset in [
-        ("frozen", "Against frozen reservations", TEAL, "o", -0.14),
-        ("dual", "Against two serial orders", ORANGE, "s", 0.14),
+        ("frozen", "Against fixed reservations (Frozen)", TEAL, "o", -0.14),
+        ("dual", "Against Two orders", ORANGE, "s", 0.14),
     ]:
         data = np.array([[by_case[c][f"{key}_{s}"] for s in ("diff", "lo", "hi")]
                          for c in CASES], dtype=float)
